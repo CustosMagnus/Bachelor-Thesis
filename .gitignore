@@ -1,4 +1,8 @@
 /log/
 /temp/
 /.idea/
-/test/
+/test/*
+!/test/run_calibration.py
+/.venv-sync/
+/sessions/
+__pycache__/
