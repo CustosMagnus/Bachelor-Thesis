@@ -5,6 +5,7 @@ video_extension = "MP4"
 [pipeline]
 videos_raw = "videos-raw"
 calibration_videos = "calibration"
+calibration_results = "calibration_runs"
 
 [calibration]
 # checkerboard / charuco / aruco
@@ -29,7 +30,7 @@ board_marker_length = 25.25 # mm
 board_square_side_length = 33.5 # mm
 
 [triangulation]
-cam_regex = 'vid([0-9])'
+cam_regex = '_(B[1-5])$'
 
 [manual_verification]
 # true / false
