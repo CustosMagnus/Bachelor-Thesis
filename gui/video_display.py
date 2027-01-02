@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QWidget, QComboBox, QLabel, QVBoxLayout, QHBoxLay
                                QSlider, QPushButton, QSpinBox, QSizePolicy)
 
 from video_processing.media import open_capture, seek
+from video_processing.session import CAMERA_IDS
 
 
 class Decoder(QThread):
@@ -190,8 +191,8 @@ class Panel(QWidget):
         self.offset = None
         self.preview = Preview()
         self.name = QComboBox()
-        self.name.addItems([f"B{i}" for i in range(1, 6)])
-        self.name.setCurrentIndex(slot)
+        self.name.addItems(CAMERA_IDS)
+        self.name.setCurrentText(f"B{slot + 1}")
         self.name.setFixedWidth(65)
         self.load = QPushButton("Open video")
         self.remove = QPushButton("×")

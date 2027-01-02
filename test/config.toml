@@ -30,7 +30,7 @@ board_marker_length = 25.25 # mm
 board_square_side_length = 33.5 # mm
 
 [triangulation]
-cam_regex = '_(B[1-5])$'
+cam_regex = '_?(A[1-4]|B[1-5])$'
 
 [manual_verification]
 # true / false

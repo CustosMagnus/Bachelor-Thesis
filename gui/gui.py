@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
 from gui.video_display import Panel
 from video_processing.alignment import suggest
 from video_processing.media import probe, export
-from video_processing.session import Camera, Session, ROOT, bounds, describe
+from video_processing.session import CAMERA_IDS, Camera, Session, ROOT, bounds, describe
 from video_processing.video_processor import Job, check_boards
 
 
@@ -190,11 +190,11 @@ class main_window(QWidget):
     def setup_output(self):
         layout = QVBoxLayout(self.output)
         self.progress = {}
-        for i in range(1, 6):
+        for name in CAMERA_IDS:
             bar = QProgressBar()
             bar.hide()
             layout.addWidget(bar)
-            self.progress[f"B{i}"] = bar
+            self.progress[name] = bar
         self.log = QPlainTextEdit()
         self.log.setReadOnly(True)
         layout.addWidget(self.log, 1)
@@ -286,10 +286,9 @@ class main_window(QWidget):
         p = self.panels[i]
         p.attach(clip)
         if clip:
-            import re
-            match = re.fullmatch(r"vid_(B[1-5])", Path(clip.path).stem)
-            if match:
-                p.name.setCurrentText(match[1])
+            stem = Path(clip.path).stem
+            if stem.startswith("vid_") and stem[4:] in CAMERA_IDS:
+                p.name.setCurrentText(stem[4:])
         self.select(i)
         self.status.setText("Select the same event in each camera or use Suggest sync. Press S to lock.")
 
@@ -331,7 +330,7 @@ class main_window(QWidget):
         self.reset_sync()
         for panel in self.panels:
             panel.attach(None)
-            panel.name.setCurrentIndex(panel.slot)
+            panel.name.setCurrentText(f"B{panel.slot + 1}")
         self.history.clear()
         self.status.setText("Open the next recordings and choose the same event in each view.")
         self.refresh()
